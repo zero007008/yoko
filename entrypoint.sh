@@ -29,9 +29,7 @@ fi
 mkdir -p /run/sshd "$DATA_DIR"
 ssh-keygen -A
 
-if ! getent group sftpusers >/dev/null 2>&1; then
-  addgroup -S -g "$SFTP_GID" sftpusers
-fi
+addgroup -S -g "$SFTP_GID" sftpusers
 
 if ! id "$SFTP_USER" >/dev/null 2>&1; then
   adduser -D -H -u "$SFTP_UID" -h "$DATA_DIR/$SFTP_USER" -s /sbin/nologin -G sftpusers "$SFTP_USER"
